@@ -140,3 +140,19 @@ Their writes could interfere with each other. Some data could be overwritten or 
 4. **What does fputcsv do for a value that contains a comma?**
 
    It handles commas and quotes by correctly formatting the value as one CSV field.
+   ## Task 7: Attack Table
+
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Entered HTML code as event title | It was displayed as text | e() escaping |
+| 2 | Entered script code in search | It was displayed as text | e() escaping |
+| 3 | Opened delete.php directly | 405 Method Not Allowed | POST method check |
+| 4 | Sent an invalid event ID | Event was not deleted | Integer validation |
+| 5 | Uploaded an image larger than 1 MB | Upload was rejected | File size validation |
+| 6 | Uploaded a fake image file | Upload was rejected | finfo and getimagesize |
+| 7 | Opened data/events.json and uploads folder | Access was denied | .htaccess protection |
+| 8 | Sent SQL-like text as API ID | Event not found (404) | Integer validation |
+
+**Something I would still improve:**
+
+I would add CSRF tokens to forms, login protection for admin pages, and use a database instead of JSON files.
