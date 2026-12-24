@@ -94,3 +94,24 @@ Their writes could interfere with each other. Some data could be overwritten or 
 5. **What could go wrong if the code printed `$_GET["msg"]` directly?**
 
    An attacker could insert harmful JavaScript code into the page. This is called Cross-Site Scripting (XSS).
+   ## Task 4: add
+
+1. **What is Post-Redirect-Get and which problem does it solve?**
+
+   After a successful POST, the server redirects to a GET page. It prevents the form from being submitted again when the user refreshes the page.
+
+2. **Which function validated the seats? What does it return for "ten"?**
+
+   `filter_var()` validates the seats. It returns `false` for "ten".
+
+3. **How is the date validated (two checks)?**
+
+   It checks that the date is a real date in YYYY-MM-DD format and that it is not in the past.
+
+4. **What was the message when I changed the category value in DevTools?**
+
+   "Choose a category from the list."
+
+5. **Where should text be escaped: when it is saved or when it is printed? Why?**
+
+   Text should be escaped when printed. This prevents harmful HTML or JavaScript from running while keeping the original data unchanged.
