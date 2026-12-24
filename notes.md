@@ -115,3 +115,28 @@ Their writes could interfere with each other. Some data could be overwritten or 
 5. **Where should text be escaped: when it is saved or when it is printed? Why?**
 
    Text should be escaped when printed. This prevents harmful HTML or JavaScript from running while keeping the original data unchanged.
+   ## Task 5: delete and export
+
+| Address | Status | What the page shows |
+|---|---:|---|
+| events.php | 200 | Events list |
+| delete.php (typed in address bar) | 405 | Method Not Allowed |
+| nonexistent.php | 404 | Not Found |
+| data/events.json | 403 | Forbidden |
+| export.php | 200 | CSV file download |
+
+1. **Why must delete use POST?**
+
+   POST prevents accidental deletion through links, browser prefetching or crawlers.
+
+2. **What do the two headers in export.php do?**
+
+   Content-Type tells the browser the file is CSV. Content-Disposition makes the browser download it as a file.
+
+3. **Why does delete.php use basename() before unlink()?**
+
+   It prevents path tricks and keeps file deletion inside the uploads folder.
+
+4. **What does fputcsv do for a value that contains a comma?**
+
+   It handles commas and quotes by correctly formatting the value as one CSV field.
