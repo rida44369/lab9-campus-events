@@ -9,4 +9,4 @@ Built for CIT331 Web Technologies, Lab 9.
 Put this folder inside XAMPP htdocs, start Apache and open
 http://localhost/lab9-campus-events/events.php
 
-Student: Rida Fatima , Roll No. 0024
+Student: Rida Fatima, Roll No. 0024
