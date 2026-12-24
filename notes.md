@@ -65,3 +65,32 @@ Events after restoring: 6
 Their writes could interfere with each other. Some data could be overwritten or lost.
 
 ---
+## Task 3: list
+
+| Address | Events shown |
+|---|---:|
+| category=Workshop | 2 |
+| when=upcoming | 4 |
+| when=past | 2 |
+| q=lab | 2 |
+| category=Talk&when=past | 0 |
+
+1. **What does `use ($category, $when, $q, $today)` do in the filter function?**
+
+   It allows the function to use these variables from outside the function.
+
+2. **Why is the date compared as a string and why does this work?**
+
+   Dates are written in YYYY-MM-DD format. This format allows PHP to compare dates correctly as strings.
+
+3. **Why are the flash messages looked up in an array instead of printed?**
+
+   It only displays predefined messages and prevents users from injecting harmful code.
+
+4. **Which array functions calculate the statistics?**
+
+   `array_filter()`, `array_sum()`, `array_column()` and `array_count_values()`.
+
+5. **What could go wrong if the code printed `$_GET["msg"]` directly?**
+
+   An attacker could insert harmful JavaScript code into the page. This is called Cross-Site Scripting (XSS).
