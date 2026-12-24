@@ -34,3 +34,34 @@ An array of records stores multiple items, and each item has the same keys. JSON
 ## Task Progress
 
 Task 1: PHP Arrays - Completed  
+
+
+## Task 2: Storage
+
+### Q1. What does LOCK_EX do and why does a web application need it?
+
+LOCK_EX locks the file while writing. It prevents two requests from writing to the file at the same time and protects the data.
+
+### Q2. What does loadEvents return when the file is damaged? Why not let the error show?
+
+It returns an empty array. This prevents the application from crashing and allows it to handle damaged data safely.
+
+### Q3. Why is the data folder blocked with .htaccess?
+
+It prevents visitors from directly opening or downloading the JSON data file through a browser.
+
+### Q4. What did the test page print for each row?
+
+Events before: 6  
+Next ID: 7  
+Saved with a temporary event: yes  
+Events during test: 7  
+findEvent(7) found it: yes  
+Restored the original list: yes  
+Events after restoring: 6
+
+### Q5. What would happen to the data if two visitors saved at the same instant without a lock?
+
+Their writes could interfere with each other. Some data could be overwritten or lost.
+
+---
